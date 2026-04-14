@@ -2,6 +2,9 @@
 
 A modern, responsive healthcare patient management dashboard built with HTML, CSS, and JavaScript. This single-page application displays patient information, vital signs, blood pressure trends, and diagnostic history with a clean, professional interface.
 
+<img width="1912" height="920" alt="Screenshot 2026-04-14 104935" src="https://github.com/user-attachments/assets/dd3e41f5-a54b-4431-bc2c-7ae0954a8dbc" />
+
+
 ## 🎯 Project Overview
 
 TechCare is a healthcare dashboard that converts an Adobe XD template into a fully functional web application. It integrates with the Coalition Technologies Patient Data API to fetch real patient information and displays it in an intuitive, easy-to-use interface.
