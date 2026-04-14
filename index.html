@@ -15,30 +15,30 @@
                 <!-- Header -->
                 <header class="header">
                     <div class="logo">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect width="32" height="32" rx="8" fill="#00D4AA"/>
                             <path d="M16 8V24M8 16H24" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                         <span class="logo-text">Tech.Care</span>
                     </div>
                     <nav class="nav-tabs">
-                        <button class="nav-tab" title="Overview">
+                        <button class="nav-tab active" data-tab="overview" title="Overview">
                             <span class="nav-icon">📊</span>
                             <span class="nav-label">Overview</span>
                         </button>
-                        <button class="nav-tab active" title="Patients">
+                        <button class="nav-tab" data-tab="patients" title="Patients">
                             <span class="nav-icon">👥</span>
                             <span class="nav-label">Patients</span>
                         </button>
-                        <button class="nav-tab" title="Schedule">
+                        <button class="nav-tab" data-tab="schedule" title="Schedule">
                             <span class="nav-icon">📅</span>
                             <span class="nav-label">Schedule</span>
                         </button>
-                        <button class="nav-tab" title="Message">
+                        <button class="nav-tab" data-tab="message" title="Message">
                             <span class="nav-icon">💬</span>
                             <span class="nav-label">Message</span>
                         </button>
-                        <button class="nav-tab" title="Transactions">
+                        <button class="nav-tab" data-tab="transactions" title="Transactions">
                             <span class="nav-icon">💳</span>
                             <span class="nav-label">Transactions</span>
                         </button>
@@ -55,183 +55,298 @@
 
                 <!-- Main Content -->
                 <main class="main-content">
-                    <!-- Left Sidebar - Patients List -->
-                    <aside class="sidebar">
-                        <div class="patients-header">
-                            <h2>Patients</h2>
-                            <button class="search-btn" title="Search">🔍</button>
+                    <!-- OVERVIEW TAB -->
+                    <div class="tab-content active" id="overview-tab">
+                        <div class="overview-grid">
+                            <!-- Left Sidebar - Patients List -->
+                            <aside class="sidebar">
+                                <div class="patients-header">
+                                    <h2>Patients</h2>
+                                    <button class="search-btn" title="Search">🔍</button>
+                                </div>
+                                <ul class="patients-list" id="patientsList">
+                                    <!-- Populated by JavaScript -->
+                                </ul>
+                            </aside>
+
+                            <!-- Center Content - Diagnosis History -->
+                            <section class="center-content">
+                                <div class="diagnosis-section">
+                                    <div class="diagnosis-header">
+                                        <h3>Diagnosis History</h3>
+                                    </div>
+
+                                    <!-- Blood Pressure Card -->
+                                    <div class="diagnosis-card blood-pressure-card">
+                                        <div class="card-header">
+                                            <h4>Blood Pressure</h4>
+                                            <div class="filter-group">
+                                                <label>Last 6 months</label>
+                                                <span class="dropdown-icon">▼</span>
+                                            </div>
+                                        </div>
+                                        <div class="chart-container">
+                                            <canvas id="bloodPressureChart"></canvas>
+                                        </div>
+                                        <div class="bp-stats">
+                                            <div class="stat-item systolic">
+                                                <span class="stat-label">● Systolic</span>
+                                                <p class="stat-value" id="systolicValue">160</p>
+                                                <span class="stat-status">▲ Higher than Average</span>
+                                            </div>
+                                            <div class="stat-item diastolic">
+                                                <span class="stat-label">● Diastolic</span>
+                                                <p class="stat-value" id="diastolicValue">78</p>
+                                                <span class="stat-status">▼ Lower than Average</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Vital Signs Grid -->
+                                    <div class="vitals-grid">
+                                        <div class="vital-card respiratory">
+                                            <div class="vital-icon">🫁</div>
+                                            <p class="vital-label">Respiratory Rate</p>
+                                            <p class="vital-value" id="respiratoryRate">20 bpm</p>
+                                            <p class="vital-status">Normal</p>
+                                        </div>
+                                        <div class="vital-card temperature">
+                                            <div class="vital-icon">🌡️</div>
+                                            <p class="vital-label">Temperature</p>
+                                            <p class="vital-value" id="temperature">98.6°F</p>
+                                            <p class="vital-status normal">Normal</p>
+                                        </div>
+                                        <div class="vital-card heart-rate">
+                                            <div class="vital-icon">❤️</div>
+                                            <p class="vital-label">Heart Rate</p>
+                                            <p class="vital-value" id="heartRate">78 bpm</p>
+                                            <p class="vital-status">▼ Lower than Average</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Diagnostic List -->
+                                    <div class="diagnostic-list-section">
+                                        <h4>Diagnostic List</h4>
+                                        <div class="diagnostic-table-container">
+                                            <table class="diagnostic-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Problem/Diagnosis</th>
+                                                        <th>Description</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="diagnosticTableBody">
+                                                    <tr>
+                                                        <td>Hypertension</td>
+                                                        <td>Chronic high blood pressure</td>
+                                                        <td><span class="status-badge under-observation">Under Observation</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Type 2 Diabetes</td>
+                                                        <td>Insulin resistance and elevated blood sugar</td>
+                                                        <td><span class="status-badge cured">Cured</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Asthma</td>
+                                                        <td>Recurrent episodes of bronchial constriction</td>
+                                                        <td><span class="status-badge inactive">Inactive</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Right Sidebar - Patient Details -->
+                            <aside class="right-sidebar">
+                                <div class="patient-profile">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop" alt="Jessica Taylor" class="profile-avatar">
+                                    <h2 class="profile-name" id="patientName">Jessica Taylor</h2>
+                                    <div class="profile-details">
+                                        <div class="detail-item">
+                                            <span class="detail-icon">📅</span>
+                                            <div class="detail-text">
+                                                <span class="detail-label">Date Of Birth</span>
+                                                <p class="detail-value" id="dateOfBirth">August 23, 1996</p>
+                                            </div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-icon">⚧</span>
+                                            <div class="detail-text">
+                                                <span class="detail-label">Gender</span>
+                                                <p class="detail-value" id="gender">Female</p>
+                                            </div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-icon">📞</span>
+                                            <div class="detail-text">
+                                                <span class="detail-label">Contact Info.</span>
+                                                <p class="detail-value" id="contactInfo">(415) 555-1234</p>
+                                            </div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-icon">📞</span>
+                                            <div class="detail-text">
+                                                <span class="detail-label">Emergency Contacts</span>
+                                                <p class="detail-value" id="emergencyContact">(415) 555-5678</p>
+                                            </div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <span class="detail-icon">🛡️</span>
+                                            <div class="detail-text">
+                                                <span class="detail-label">Insurance Provider</span>
+                                                <p class="detail-value" id="insuranceProvider">Sunrise Health Assurance</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="show-all-btn">Show All Information</button>
+                                </div>
+                                <div class="lab-results-section">
+                                    <h4>Lab Results</h4>
+                                    <div class="lab-items">
+                                        <div class="lab-item">
+                                            <span class="lab-label">Blood Tests</span>
+                                            <button class="download-btn">⬇️</button>
+                                        </div>
+                                        <div class="lab-item">
+                                            <span class="lab-label">CT Scans</span>
+                                            <button class="download-btn">⬇️</button>
+                                        </div>
+                                        <div class="lab-item">
+                                            <span class="lab-label">Radiology Reports</span>
+                                            <button class="download-btn">⬇️</button>
+                                        </div>
+                                        <div class="lab-item">
+                                            <span class="lab-label">X-Rays</span>
+                                            <button class="download-btn">⬇️</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </aside>
                         </div>
-                        <ul class="patients-list" id="patientsList">
-                            <!-- Populated by JavaScript -->
-                        </ul>
-                    </aside>
+                    </div>
 
-                    <!-- Center Content - Diagnosis History -->
-                    <section class="center-content">
-                        <div class="diagnosis-section">
-                            <div class="diagnosis-header">
-                                <h3>Diagnosis History</h3>
-                            </div>
-
-                            <!-- Blood Pressure Card -->
-                            <div class="diagnosis-card blood-pressure-card">
-                                <div class="card-header">
-                                    <h4>Blood Pressure</h4>
-                                    <div class="filter-group">
-                                        <label>Last 6 months</label>
-                                        <span class="dropdown-icon">▼</span>
-                                    </div>
-                                </div>
-                                <div class="chart-container">
-                                    <canvas id="bloodPressureChart"></canvas>
-                                </div>
-                                <div class="bp-stats">
-                                    <div class="stat-item systolic">
-                                        <span class="stat-label">● Systolic</span>
-                                        <p class="stat-value" id="systolicValue">160</p>
-                                        <span class="stat-status">▲ Higher than Average</span>
-                                    </div>
-                                    <div class="stat-item diastolic">
-                                        <span class="stat-label">● Diastolic</span>
-                                        <p class="stat-value" id="diastolicValue">78</p>
-                                        <span class="stat-status">▼ Lower than Average</span>
-                                    </div>
+                    <!-- PATIENTS TAB -->
+                    <div class="tab-content" id="patients-tab">
+                        <div class="patients-page">
+                            <div class="page-header">
+                                <h2>All Patients</h2>
+                                <div class="search-box">
+                                    <input type="text" id="patientSearch" placeholder="Search patients...">
+                                    <button class="search-icon">🔍</button>
                                 </div>
                             </div>
-
-                            <!-- Vital Signs Grid -->
-                            <div class="vitals-grid">
-                                <div class="vital-card respiratory">
-                                    <div class="vital-icon" title="Respiratory Rate">🫁</div>
-                                    <p class="vital-label">Respiratory Rate</p>
-                                    <p class="vital-value" id="respiratoryRate">20 bpm</p>
-                                    <p class="vital-status">Normal</p>
-                                </div>
-
-                                <div class="vital-card temperature">
-                                    <div class="vital-icon" title="Temperature">🌡️</div>
-                                    <p class="vital-label">Temperature</p>
-                                    <p class="vital-value" id="temperature">98.6°F</p>
-                                    <p class="vital-status normal">Normal</p>
-                                </div>
-
-                                <div class="vital-card heart-rate">
-                                    <div class="vital-icon" title="Heart Rate">❤️</div>
-                                    <p class="vital-label">Heart Rate</p>
-                                    <p class="vital-value" id="heartRate">78 bpm</p>
-                                    <p class="vital-status">▼ Lower than Average</p>
-                                </div>
+                            <div class="patients-grid" id="patientsGrid">
+                                <!-- Populated by JavaScript -->
                             </div>
+                        </div>
+                    </div>
 
-                            <!-- Diagnostic List -->
-                            <div class="diagnostic-list-section">
-                                <h4>Diagnostic List</h4>
-                                <div class="diagnostic-table-container">
-                                    <table class="diagnostic-table">
-                                        <thead>
-                                            <tr>
-                                                <th>Problem/Diagnosis</th>
-                                                <th>Description</th>
-                                                <th>Status</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="diagnosticTableBody">
-                                            <tr>
-                                                <td>Hypertension</td>
-                                                <td>Chronic high blood pressure</td>
-                                                <td><span class="status-badge under-observation">Under Observation</span></td>
-                                            </tr>
-                                            <tr>
-                                                <td>Type 2 Diabetes</td>
-                                                <td>Insulin resistance and elevated blood sugar</td>
-                                                <td><span class="status-badge cured">Cured</span></td>
-                                            </tr>
-                                            <tr>
-                                                <td>Asthma</td>
-                                                <td>Recurrent episodes of bronchial constriction</td>
-                                                <td><span class="status-badge inactive">Inactive</span></td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                    <!-- SCHEDULE TAB -->
+                    <div class="tab-content" id="schedule-tab">
+                        <div class="schedule-page">
+                            <div class="page-header">
+                                <h2>Appointment Schedule</h2>
+                                <button class="btn-primary">+ New Appointment</button>
+                            </div>
+                            <div class="schedule-grid">
+                                <div class="calendar-section">
+                                    <h3>Calendar</h3>
+                                    <div id="calendar" class="calendar-widget">
+                                        <!-- Populated by JavaScript -->
+                                    </div>
+                                </div>
+                                <div class="appointments-section">
+                                    <h3>Upcoming Appointments</h3>
+                                    <div id="appointmentsList" class="appointments-list">
+                                        <!-- Populated by JavaScript -->
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </section>
+                    </div>
 
-                    <!-- Right Sidebar - Patient Details -->
-                    <aside class="right-sidebar">
-                        <div class="patient-profile">
-                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop" alt="Jessica Taylor" class="profile-avatar">
-                            <h2 class="profile-name" id="patientName">Jessica Taylor</h2>
-
-                            <div class="profile-details">
-                                <div class="detail-item">
-                                    <span class="detail-icon">📅</span>
-                                    <div class="detail-text">
-                                        <span class="detail-label">Date Of Birth</span>
-                                        <p class="detail-value" id="dateOfBirth">August 23, 1996</p>
+                    <!-- MESSAGE TAB -->
+                    <div class="tab-content" id="message-tab">
+                        <div class="message-page">
+                            <div class="message-container">
+                                <div class="conversations-list">
+                                    <div class="conversations-header">
+                                        <h3>Messages</h3>
+                                        <button class="btn-icon">✏️</button>
+                                    </div>
+                                    <div id="conversationsList" class="conversations">
+                                        <!-- Populated by JavaScript -->
                                     </div>
                                 </div>
-
-                                <div class="detail-item">
-                                    <span class="detail-icon">⚧</span>
-                                    <div class="detail-text">
-                                        <span class="detail-label">Gender</span>
-                                        <p class="detail-value" id="gender">Female</p>
+                                <div class="chat-area">
+                                    <div class="chat-header">
+                                        <h3 id="chatName">Select a conversation</h3>
                                     </div>
-                                </div>
-
-                                <div class="detail-item">
-                                    <span class="detail-icon">📞</span>
-                                    <div class="detail-text">
-                                        <span class="detail-label">Contact Info.</span>
-                                        <p class="detail-value" id="contactInfo">(415) 555-1234</p>
+                                    <div id="chatMessages" class="chat-messages">
+                                        <!-- Populated by JavaScript -->
                                     </div>
-                                </div>
-
-                                <div class="detail-item">
-                                    <span class="detail-icon">📞</span>
-                                    <div class="detail-text">
-                                        <span class="detail-label">Emergency Contacts</span>
-                                        <p class="detail-value" id="emergencyContact">(415) 555-5678</p>
-                                    </div>
-                                </div>
-
-                                <div class="detail-item">
-                                    <span class="detail-icon">🛡️</span>
-                                    <div class="detail-text">
-                                        <span class="detail-label">Insurance Provider</span>
-                                        <p class="detail-value" id="insuranceProvider">Sunrise Health Assurance</p>
+                                    <div class="message-input">
+                                        <input type="text" placeholder="Type your message...">
+                                        <button class="btn-send">Send ➤</button>
                                     </div>
                                 </div>
                             </div>
-
-                            <button class="show-all-btn">Show All Information</button>
                         </div>
+                    </div>
 
-                        <!-- Lab Results Section -->
-                        <div class="lab-results-section">
-                            <h4>Lab Results</h4>
-                            <div class="lab-items">
-                                <div class="lab-item">
-                                    <span class="lab-label">Blood Tests</span>
-                                    <button class="download-btn" title="Download">⬇️</button>
-                                </div>
-                                <div class="lab-item">
-                                    <span class="lab-label">CT Scans</span>
-                                    <button class="download-btn" title="Download">⬇️</button>
-                                </div>
-                                <div class="lab-item">
-                                    <span class="lab-label">Radiology Reports</span>
-                                    <button class="download-btn" title="Download">⬇️</button>
-                                </div>
-                                <div class="lab-item">
-                                    <span class="lab-label">X-Rays</span>
-                                    <button class="download-btn" title="Download">⬇️</button>
+                    <!-- TRANSACTIONS TAB -->
+                    <div class="tab-content" id="transactions-tab">
+                        <div class="transactions-page">
+                            <div class="page-header">
+                                <h2>Transactions</h2>
+                                <div class="filter-controls">
+                                    <select id="transactionFilter">
+                                        <option value="all">All Transactions</option>
+                                        <option value="paid">Paid</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="failed">Failed</option>
+                                    </select>
                                 </div>
                             </div>
+                            <div class="transactions-summary">
+                                <div class="summary-card">
+                                    <h4>Total Revenue</h4>
+                                    <p class="amount">$45,230</p>
+                                    <span class="change">↑ 12% from last month</span>
+                                </div>
+                                <div class="summary-card">
+                                    <h4>Total Paid</h4>
+                                    <p class="amount">$42,500</p>
+                                    <span class="change">✓ Verified</span>
+                                </div>
+                                <div class="summary-card">
+                                    <h4>Pending</h4>
+                                    <p class="amount">$2,730</p>
+                                    <span class="change">⏳ Awaiting</span>
+                                </div>
+                            </div>
+                            <div class="transactions-table-container">
+                                <table class="transactions-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Invoice ID</th>
+                                            <th>Patient</th>
+                                            <th>Amount</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="transactionsTableBody">
+                                        <!-- Populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
-                    </aside>
+                    </div>
                 </main>
             </div>
         </div>
@@ -246,7 +361,7 @@
                 <div class="panel-content">
                     <div class="detail-row">
                         <span class="detail-label-small">Viewport size</span>
-                        <span class="detail-value-small">1600 × 700</span>
+                        <span class="detail-value-small" id="viewportSize">1600 × 900</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label-small">Design size</span>
@@ -261,47 +376,16 @@
                     <h3>▼ Assets</h3>
                 </div>
                 <div class="panel-content">
-                    <p class="section-label">IMAGES</p>
+                    <p class="section-label">ICONS</p>
                     <div class="assets-grid">
                         <div class="asset-item" title="Heart">❤️</div>
                         <div class="asset-item" title="Lungs">🫁</div>
                         <div class="asset-item" title="Thermometer">🌡️</div>
-                        <div class="asset-item asset-placeholder">+</div>
-                        
-                        <div class="asset-item" title="Up Arrow">▲</div>
-                        <div class="asset-item" title="Down Arrow">▼</div>
-                        <div class="asset-item" title="Shield">🛡️</div>
-                        <div class="asset-item" title="Phone">📞</div>
-                        
-                        <div class="asset-item" title="Male">⚧</div>
-                        <div class="asset-item" title="Female">⚧</div>
-                        <div class="asset-item" title="Calendar">📅</div>
-                        <div class="asset-item" title="User">👤</div>
-                        
-                        <div class="asset-item" title="Download">⬇️</div>
-                        <div class="asset-item" title="Search">🔍</div>
                         <div class="asset-item" title="Settings">⚙️</div>
-                        <div class="asset-item" title="Message">💬</div>
-                        
                         <div class="asset-item" title="Calendar">📅</div>
                         <div class="asset-item" title="Users">👥</div>
-                        <div class="asset-item" title="Home">🏠</div>
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop" alt="Profile" class="asset-item asset-image">
-                        
-                        <div class="asset-item" title="Menu">⋮</div>
-                        <div class="asset-item" title="Settings">⚙️</div>
-                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop" alt="User" class="asset-item asset-image">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop" alt="User" class="asset-item asset-image">
-                        
-                        <div class="asset-item" title="More">⋯</div>
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop" alt="User" class="asset-item asset-image">
-                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop" alt="User" class="asset-item asset-image">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop" alt="User" class="asset-item asset-image">
-                        
-                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop" alt="User" class="asset-item asset-image">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop" alt="User" class="asset-item asset-image">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop" alt="User" class="asset-item asset-image">
-                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop" alt="User" class="asset-item asset-image">
+                        <div class="asset-item" title="Phone">📞</div>
+                        <div class="asset-item" title="Message">💬</div>
                     </div>
                 </div>
             </div>
@@ -310,33 +394,15 @@
             <div class="panel-section">
                 <div class="panel-section-header">
                     <h3>▼ Colors</h3>
-                    <span class="hex-label">Hex</span>
                 </div>
                 <div class="panel-content">
                     <div class="colors-grid">
+                        <div class="color-item" style="background-color: #00d4aa;" title="Primary"></div>
                         <div class="color-item" style="background-color: #ffffff;" title="White"></div>
-                        <div class="color-item" style="background-color: #f9fafb;" title="Light"></div>
-                        <div class="color-item" style="background-color: #e5e7eb;" title="Border"></div>
                         <div class="color-item" style="background-color: #1a1a1a;" title="Dark"></div>
-                        <div class="color-item" style="background-color: #f3f4f6;" title="Gray"></div>
-                        <div class="color-item" style="background-color: #e5e5e5;" title="Light Gray"></div>
-                        
-                        <div class="color-item" style="background-color: #fce7f3;" title="Pink Light"></div>
-                        <div class="color-item" style="background-color: #cffafe;" title="Cyan"></div>
-                        <div class="color-item" style="background-color: #fbcfe8;" title="Pink"></div>
-                        <div class="color-item" style="background-color: #000000;" title="Black"></div>
-                        <div class="color-item" style="background-color: #e0e7ff;" title="Indigo Light"></div>
-                        <div class="color-item" style="background-color: #f3e8ff;" title="Purple Light"></div>
-                        
-                        <div class="color-item" style="background-color: #8b5cf6;" title="Purple"></div>
-                        <div class="color-item" style="background-color: #7c3aed;" title="Violet"></div>
-                        <div class="color-item" style="background-color: #d946ef;" title="Magenta"></div>
-                        <div class="color-item" style="background-color: #ec4899;" title="Pink"></div>
-                        <div class="color-item" style="background-color: #00d4aa;" title="Teal"></div>
-                        <div class="color-item" style="background-color: #67e8f9;" title="Cyan Light"></div>
-                        
-                        <div class="color-item" style="background-color: #f0f0f0;" title="Gray Light"></div>
-                        <div class="color-item" style="background-color: #808080;" title="Gray Medium"></div>
+                        <div class="color-item" style="background-color: #e91e63;" title="Pink"></div>
+                        <div class="color-item" style="background-color: #7c3aed;" title="Purple"></div>
+                        <div class="color-item" style="background-color: #f9fafb;" title="Light"></div>
                     </div>
                 </div>
             </div>
